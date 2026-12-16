@@ -982,6 +982,8 @@ def _render_login_page() -> None:
 
             if st.button("🎥 Scan Video & Sign In", type="primary", use_container_width=True, key="btn_video_login"):
                 try:
+                    face_scan = st.camera_input("Snapshot for Face Login", key="face_login_snap")
+
                     with st.spinner("Webcam မှ Video Scan ဖတ်ပြီး မျက်နှာကို စစ်ဆေးနေပါသည်..."):
                         ok, auth_user, role, sim = _authenticate_face_video(face_user)
                     if ok:
