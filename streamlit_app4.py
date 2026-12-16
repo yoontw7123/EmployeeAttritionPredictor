@@ -1048,6 +1048,7 @@ def _render_login_page() -> None:
                         "Snapshot for Face Login",
                         key="face_login_snap",
                     )
+                    
                     if st.button(
                         "📷 Verify Face & Sign In",
                         type="primary",
