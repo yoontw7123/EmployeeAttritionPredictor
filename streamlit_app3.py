@@ -980,114 +980,40 @@ def _render_login_page() -> None:
                 key="face_login_username",
             )
 
-            # 1) Video Scan vs Snapshot ရွေးချယ်ရန် Buttons
-            st.caption("Face Recognition Mode ရွေးချယ်ပါ-")
-            mode_cols = st.columns(2)
-            is_snap_mode = st.session_state.face_login_mode == "Snapshot"
-            is_vid_mode = st.session_state.face_login_mode == "Video Scan"
+            if st.button("🎥 Scan Video & Sign In", type="primary", use_container_width=True, key="btn_video_login"):
+                try:
+                    with st.spinner("Webcam မှ Video Scan ဖတ်ပြီး မျက်နှာကို စစ်ဆေးနေပါသည်..."):
+                        ok, auth_user, role, sim = _authenticate_face_video(face_user)
+                    if ok:
+                        st.session_state.logged_in_user = auth_user
+                        st.session_state.user_role = role
+                        st.session_state.active_page = "admin" if role == "admin" else "entry"
+                        st.success(f"Face Login အောင်မြင်ပါသည် (Similarity: {sim:.3f})")
+                        st.rerun()
+                    else:
+                        st.error(role)
+                except Exception as exc:
+                    st.error(str(exc))
 
-            if mode_cols[0].button(
-                "📷 Snapshot",
-                type="primary" if is_snap_mode else "secondary",
-                use_container_width=True,
-                key="btn_mode_snap",
-            ):
-                st.session_state.face_login_mode = "Snapshot"
-                st.rerun()
-
-            if mode_cols[1].button(
-                "🎥 Video Scan",
-                type="primary" if is_vid_mode else "secondary",
-                use_container_width=True,
-                key="btn_mode_video",
-            ):
-                st.session_state.face_login_mode = "Video Scan"
-                st.session_state.snapshot_face_login_enabled = False
-                st.rerun()
-
-            # 2) Camera ON / OFF Button
-            cam_on = st.session_state.snapshot_face_login_enabled
-            status_text = "🟢 Camera: ON" if cam_on else "⚪ Camera: OFF"
-            toggle_label = "Turn OFF Camera" if cam_on else "Turn ON Camera"
-
-            t_cols = st.columns([2.0, 2.0])
-            t_cols[0].markdown(f"**{status_text}**")
-            if t_cols[1].button(toggle_label, key="btn_toggle_face_login_cam", use_container_width=True):
-                st.session_state.snapshot_face_login_enabled = not cam_on
-                st.rerun()
-
-            # 3) ရွေးချယ်ထားသော Mode အလိုက် အလုပ်လုပ်ပုံ
-            if st.session_state.face_login_mode == "Video Scan":
-                face_scan = st.camera_input(
-                    "Snapshot for Face Login",
-                    key="face_login_scan",
-                )
-                
-                if st.button(
-                    "🎥 Start Video Scan & Sign In",
-                    type="primary",
-                    use_container_width=True,
-                    key="btn_start_video_login",
-                ):
+            st.caption("သို့မဟုတ် Camera Snapshot ဖြင့် မျက်နှာကို စစ်ဆေးနိုင်ပါသည်-")
+            face_snap = st.camera_input("Snapshot for Face Login", key="face_login_snap")
+            if st.button("📷 Verify Snapshot & Sign In", use_container_width=True, key="btn_snap_login"):
+                if face_snap is None:
+                    st.warning("အရင်ဆုံး Snapshot ရိုက်ယူပါ။")
+                else:
                     try:
-                        with st.spinner("Webcam မှ Video Scan ဖတ်နေပါသည်..."):
-                            ok, auth_user, role, sim = _authenticate_face_video(face_user)
+                        with st.spinner("Face embedding နှိုင်းယှဉ်စစ်ဆေးနေပါသည်..."):
+                            ok, auth_user, role, sim = _authenticate_face_bytes(face_user, face_snap.getvalue())
                         if ok:
                             st.session_state.logged_in_user = auth_user
                             st.session_state.user_role = role
-                            st.session_state.active_page = (
-                                "admin" if role == "admin" else "entry"
-                            )
+                            st.session_state.active_page = "admin" if role == "admin" else "entry"
                             st.success(f"Face Login အောင်မြင်ပါသည် (Similarity: {sim:.3f})")
                             st.rerun()
                         else:
                             st.error(role)
-                    except Exception:
-                        st.warning(
-                            "Streamlit Cloud / Browser မှ ဝင်ရောက်နေပါက Video Scan မရနိုင်ပါ။ "
-                            "အပေါ်မှ '📷 Snapshot' button ကို ရွေးပြီး 'Turn ON Camera' ဖြင့် စမ်းသပ်ပါ။"
-                        )
-            else:
-                if st.session_state.snapshot_face_login_enabled:
-                    face_snap = st.camera_input(
-                        "Snapshot for Face Login",
-                        key="face_login_snap",
-                    )
-                    
-                    if st.button(
-                        "📷 Verify Face & Sign In",
-                        type="primary",
-                        use_container_width=True,
-                        key="btn_snap_login",
-                    ):
-                        if face_snap is None:
-                            st.warning("အရင်ဆုံး 'Take Photo' နှိပ်၍ မျက်နှာပုံ ရိုက်ယူပါ။")
-                        else:
-                            try:
-                                with st.spinner("Face embedding နှိုင်းယှဉ်စစ်ဆေးနေပါသည်..."):
-                                    ok, auth_user, role, sim = _authenticate_face_bytes(
-                                        face_user,
-                                        face_snap.getvalue(),
-                                    )
-                                if ok:
-                                    st.session_state.logged_in_user = auth_user
-                                    st.session_state.user_role = role
-                                    st.session_state.active_page = (
-                                        "admin" if role == "admin" else "entry"
-                                    )
-                                    st.session_state.snapshot_face_login_enabled = False
-                                    st.success(
-                                        f"Face Login အောင်မြင်ပါသည် (Similarity: {sim:.3f})"
-                                    )
-                                    st.rerun()
-                                else:
-                                    st.error(role)
-                            except Exception as exc:
-                                st.error(str(exc))
-                else:
-                    st.info(
-                        "Camera ပိတ်ထားပါသည်။ Snapshot ဖြင့် ဝင်ရောက်လိုပါက 'Turn ON Camera' ကို နှိပ်ပါ။"
-                    )
+                    except Exception as exc:
+                        st.error(str(exc))
 
 
 def _render_header() -> None:
