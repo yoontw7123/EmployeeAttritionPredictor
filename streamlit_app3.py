@@ -1112,9 +1112,13 @@ def _render_admin_page() -> None:
                     st.session_state.scanned_video_embeddings = embs
                     st.success(scan_msg)
                 else:
-                    st.error(scan_msg)
-            except Exception as exc:
-                st.error(str(exc))
+                    st.warning(
+                        f"{scan_msg} — Browser/Cloud မှ ဝင်ရောက်နေပါက အောက်ပါ Face Snapshot ('Take Photo') ဖြင့် ရိုက်ယူပါ။"
+                    )
+            except Exception:
+                st.info(
+                    "Local webcam မတွေ့ပါ (Browser / Streamlit Cloud မှ ဖွင့်ထားပါက အောက်ပါ 'Face Snapshot' မှ 'Take Photo' ကို နှိပ်ပြီး အသုံးပြုပါ)။"
+                )
 
         scanned_count = len(st.session_state.scanned_video_embeddings)
         if scanned_count > 0:
