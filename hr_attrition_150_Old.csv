@@ -1,0 +1,151 @@
+﻿Emp_ID,Age,Department,Rank,Tenure_Years,Years_Since_Promotion,Monthly_Salary_MMK,Allowance_MMK,Other_Income_MMK,Overtime_Hours_Monthly,Job_Satisfaction_1to10,WorkLife_Balance_1to10,Manager_Support_1to10,Marital_Status,Education_Status,Skill,National_Economic_Context_1to10,Promotion_Opportunity_1to10,External_Job_Availability,Attrition
+EMP001,34,M&E,ဦးစီးအရာရှိ,7.5,3.0,287000,90000,120000,12,7,7,8,Married,Master,Data_M&E,4,5,Medium,No
+EMP002,27,Admin,ဒု-ဦးစီးမှူး,2.5,2.5,221000,90000,0,18,5,6,6,Single,Bachelor,Admin_Ops,4,4,Medium,No
+EMP003,31,Accounts,စာရင်းကိုင် (၁),5.2,5.2,256000,90000,50000,14,4,5,5,Married,Diploma,Accounting,4,3,High,Yes
+EMP004,42,Planning,လ/ထ ညွှန်ကြားရေးမှူး,14.0,4.0,324000,90000,80000,8,8,8,8,Married,Master,Policy_Planning,4,6,Low,No
+EMP005,29,M&E,နည်းပြ,3.5,3.5,223000,90000,350000,10,6,7,7,Single,Master,Data_M&E,4,2,High,No
+EMP006,38,Audit,စာရင်းစစ် (၁),10.5,6.0,256000,90000,0,20,3,4,4,Married,Bachelor,Audit_Finance,3,3,High,Yes
+EMP007,46,Admin,ဒုတိယညွှန်ကြားရေးမှူး,18.0,3.0,353000,90000,150000,6,8,8,9,Married,Ph.D,Leadership_Mgmt,4,7,Low,No
+EMP008,25,IT_M&E,ဒု-ဦးစီးမှူး,1.5,1.5,219000,90000,20000,22,4,5,5,Single,Bachelor,IT_Data,3,4,High,Yes
+EMP009,36,M&E,ဦးစီးအရာရှိ,8.0,5.5,295000,90000,400000,11,5,6,6,Married,Master,Data_M&E,4,2,High,No
+EMP010,33,Accounts,ငွေကိုင် (၁),6.0,2.0,250000,90000,0,9,7,7,7,Married,Diploma,Accounting,4,6,Medium,No
+EMP011,44,Planning,ညွှန်ကြားရေးမှူး,16.5,4.5,392000,90000,100000,7,7,7,8,Married,Master,Policy_Planning,4,5,Medium,No
+EMP012,28,Admin,ဦးစီးမှူး/ ရုံးအုပ်,3.0,3.0,252000,90000,0,19,4,5,5,Single,Bachelor,Admin_Ops,3,3,Medium,Yes
+EMP013,35,M&E,လ/ထ ညွှန်ကြားရေးမှူး,7.0,4.0,324000,90000,60000,15,4,5,6,Married,Ph.D,Data_M&E,3,3,High,Yes
+EMP014,52,HQ,ညွှန်ကြားရေးမှူးချုပ်,24.0,5.0,550000,90000,200000,5,9,8,9,Married,Ph.D,Leadership_Mgmt,4,5,Low,No
+EMP015,26,IT_M&E,နည်းပြ,2.0,2.0,220000,90000,0,24,3,4,4,Single,Bachelor,IT_Data,3,3,High,Yes
+EMP016,39,Accounts,ဦးစီးအရာရှိ,11.0,2.5,285000,90000,90000,10,7,7,8,Married,Bachelor,Accounting,4,6,Medium,No
+EMP017,30,M&E,ဦးစီးအရာရှိ,4.0,4.0,291000,90000,320000,12,6,6,7,Single,Master,Data_M&E,4,3,High,No
+EMP018,41,Admin,ဒု-ကျောင်းအုပ်ကြီး,13.5,5.0,361000,90000,0,8,6,7,7,Married,Bachelor,Admin_Ops,4,5,Low,No
+EMP019,24,Admin,ဒု-ဦးစီးမှူး,1.0,1.0,218000,90000,0,16,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP020,37,Audit,လ/ထ ညွှန်ကြားရေးမှူး,9.5,4.5,326000,90000,45000,17,4,5,5,Married,Master,Audit_Finance,3,3,High,Yes
+EMP021,45,Training,ကျောင်းအုပ်ကြီး,17.0,3.5,388000,90000,120000,6,8,8,8,Married,Ph.D,Training_Mgmt,4,6,Low,No
+EMP022,32,M&E,နည်းပြ,5.0,5.0,226000,90000,25000,21,3,4,4,Married,Master,Data_M&E,3,2,High,Yes
+EMP023,28,Accounts,စာရင်းကိုင် (၁),2.5,2.5,251000,90000,380000,11,6,6,7,Single,Master,Accounting,4,2,High,No
+EMP024,40,Planning,ဒုတိယညွှန်ကြားရေးမှူး,12.0,2.0,349000,90000,70000,9,7,7,8,Married,Master,Policy_Planning,4,6,Medium,No
+EMP025,26,IT_M&E,ဒု-ဦးစီးမှူး,1.8,1.8,220000,90000,0,25,3,4,4,Single,Bachelor,IT_Data,3,3,High,Yes
+EMP026,35,Admin,ဦးစီးအရာရှိ,7.5,3.5,289000,90000,50000,13,6,6,7,Married,Bachelor,Admin_Ops,4,5,Medium,No
+EMP027,31,M&E,ဦးစီးအရာရှိ,4.5,4.5,293000,90000,30000,19,3,4,4,Married,Ph.D,Data_M&E,3,2,High,Yes
+EMP028,43,Accounts,လ/ထ ညွှန်ကြားရေးမှူး,15.0,5.5,328000,90000,350000,8,7,7,8,Married,Master,Audit_Finance,4,3,Medium,No
+EMP029,25,Admin,နည်းပြ,1.2,1.2,218000,90000,0,15,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP030,38,Planning,ဦးစီးအရာရှိ,9.0,4.0,291000,90000,40000,16,4,5,5,Married,Master,Policy_Planning,3,3,High,Yes
+EMP031,34,M&E,လ/ထ ညွှန်ကြားရေးမှူး,6.5,2.5,318000,90000,110000,11,7,7,8,Married,Master,Data_M&E,4,6,Medium,No
+EMP032,27,IT_M&E,နည်းပြ,2.2,2.2,220000,90000,15000,23,3,4,4,Single,Bachelor,IT_Data,3,3,High,Yes
+EMP033,47,Audit,ညွှန်ကြားရေးမှူး,19.0,4.0,390000,90000,140000,7,8,8,8,Married,Master,Audit_Finance,4,6,Low,No
+EMP034,29,Accounts,ငွေကိုင် (၁),3.5,3.5,253000,90000,290000,12,6,6,7,Single,Master,Accounting,4,2,High,No
+EMP035,36,Admin,ဦးစီးမှူး/ ရုံးအုပ်,8.5,5.0,256000,90000,0,18,4,5,5,Married,Bachelor,Admin_Ops,3,3,Medium,Yes
+EMP036,32,M&E,ဦးစီးအရာရှိ,5.5,5.5,295000,90000,35000,20,3,4,4,Married,Ph.D,Data_M&E,3,2,High,Yes
+EMP037,40,Planning,လ/ထ ညွှန်ကြားရေးမှူး,11.5,3.0,320000,90000,85000,10,7,7,8,Married,Master,Policy_Planning,4,6,Medium,No
+EMP038,24,Admin,ဒု-ဦးစီးမှူး,0.8,0.8,216000,90000,0,14,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP039,37,Accounts,စာရင်းစစ် (၁),9.0,4.0,254000,90000,310000,10,6,7,7,Married,Ph.D,Audit_Finance,4,3,High,No
+EMP040,28,IT_M&E,ဒု-ဦးစီးမှူး,2.8,2.8,222000,90000,0,22,4,5,5,Single,Bachelor,IT_Data,3,3,High,Yes
+EMP041,44,Training,ဒု-ကျောင်းအုပ်ကြီး,14.5,4.5,359000,90000,95000,8,7,7,8,Married,Master,Training_Mgmt,4,5,Low,No
+EMP042,30,M&E,နည်းပြ,3.2,3.2,222000,90000,20000,19,4,5,5,Single,Master,Data_M&E,3,3,High,Yes
+EMP043,39,Admin,ဦးစီးအရာရှိ,10.0,2.0,283000,90000,60000,11,7,7,8,Married,Bachelor,Admin_Ops,4,6,Medium,No
+EMP044,26,Accounts,စာရင်းကိုင် (၁),1.5,1.5,249000,90000,0,17,5,6,6,Single,Diploma,Accounting,4,5,Medium,No
+EMP045,35,Planning,ဦးစီးအရာရှိ,7.0,4.5,293000,90000,35000,18,4,5,5,Married,Master,Policy_Planning,3,3,High,Yes
+EMP046,48,HQ,ဒုတိယညွှန်ကြားရေးမှူး,20.0,3.5,355000,90000,160000,6,8,8,9,Married,Master,Leadership_Mgmt,4,6,Low,No
+EMP047,29,M&E,ဦးစီးအရာရှိ,3.8,3.8,290000,90000,360000,12,6,6,7,Single,Ph.D,Data_M&E,4,2,High,No
+EMP048,33,IT_M&E,ဒု-ဦးစီးမှူး,5.0,5.0,226000,90000,10000,21,3,4,4,Married,Bachelor,IT_Data,3,3,High,Yes
+EMP049,41,Audit,လ/ထ ညွှန်ကြားရေးမှူး,12.5,2.5,318000,90000,75000,9,7,7,8,Married,Master,Audit_Finance,4,6,Medium,No
+EMP050,25,Admin,နည်းပြ,1.0,1.0,218000,90000,0,15,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP051,36,M&E,လ/ထ ညွှန်ကြားရေးမှူး,8.0,4.5,326000,90000,40000,17,4,5,5,Married,Master,Data_M&E,3,3,High,Yes
+EMP052,42,Accounts,ဦးစီးအရာရှိ,13.0,3.0,287000,90000,90000,10,7,7,8,Married,Bachelor,Accounting,4,6,Medium,No
+EMP053,27,Planning,နည်းပြ,2.0,2.0,220000,90000,0,20,4,5,5,Single,Bachelor,Policy_Planning,3,4,Medium,No
+EMP054,38,Training,လ/ထ ညွှန်ကြားရေးမှူး,9.5,5.0,328000,90000,330000,11,6,7,7,Married,Master,Training_Mgmt,4,3,High,No
+EMP055,31,Admin,ဦးစီးမှူး/ ရုံးအုပ်,4.5,4.5,255000,90000,15000,19,3,4,4,Married,Diploma,Admin_Ops,3,3,Medium,Yes
+EMP056,35,M&E,ဦးစီးအရာရှိ,7.2,3.2,288000,90000,85000,12,7,7,8,Married,Master,Data_M&E,4,6,Medium,No
+EMP057,26,IT_M&E,နည်းပြ,1.6,1.6,219000,90000,0,23,3,4,4,Single,Bachelor,IT_Data,3,3,High,Yes
+EMP058,46,Planning,ညွှန်ကြားရေးမှူး,18.5,4.0,390000,90000,130000,7,8,8,8,Married,Ph.D,Policy_Planning,4,6,Low,No
+EMP059,29,Accounts,စာရင်းကိုင် (၁),3.0,3.0,252000,90000,25000,16,4,5,5,Single,Bachelor,Accounting,3,4,Medium,No
+EMP060,40,Audit,ဦးစီးအရာရှိ,11.0,5.0,295000,90000,30000,18,4,5,5,Married,Master,Audit_Finance,3,3,High,Yes
+EMP061,33,M&E,လ/ထ ညွှန်ကြားရေးမှူး,5.8,2.0,316000,90000,340000,11,6,6,7,Married,Ph.D,Data_M&E,4,2,High,No
+EMP062,25,Admin,ဒု-ဦးစီးမှူး,1.3,1.3,219000,90000,0,15,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP063,37,Training,ဦးစီးအရာရှိ,8.8,4.2,292000,90000,45000,15,5,6,6,Married,Master,Training_Mgmt,3,4,Medium,No
+EMP064,43,Accounts,လ/ထ ညွှန်ကြားရေးမှူး,14.2,3.5,322000,90000,95000,9,7,7,8,Married,Master,Accounting,4,6,Medium,No
+EMP065,28,IT_M&E,ဒု-ဦးစီးမှူး,2.6,2.6,221000,90000,0,22,3,4,4,Single,Bachelor,IT_Data,3,3,High,Yes
+EMP066,36,Planning,ဦးစီးအရာရှိ,8.2,4.8,294000,90000,30000,19,4,5,5,Married,Master,Policy_Planning,3,3,High,Yes
+EMP067,49,HQ,ညွှန်ကြားရေးမှူးချုပ်,21.0,6.0,550000,90000,180000,6,8,8,9,Married,Master,Leadership_Mgmt,4,5,Low,No
+EMP068,30,M&E,နည်းပြ,3.6,3.6,223000,90000,20000,18,4,5,5,Single,Master,Data_M&E,3,3,High,Yes
+EMP069,39,Admin,ဦးစီးမှူး/ ရုံးအုပ်,10.5,2.5,251000,90000,65000,11,7,7,8,Married,Bachelor,Admin_Ops,4,6,Medium,No
+EMP070,27,Accounts,ငွေကိုင် (၁),2.1,2.1,250000,90000,0,16,5,6,6,Single,Diploma,Accounting,4,5,Medium,No
+EMP071,34,M&E,ဦးစီးအရာရှိ,6.2,4.5,293000,90000,370000,12,6,7,7,Married,Master,Data_M&E,4,2,High,No
+EMP072,41,Audit,လ/ထ ညွှန်ကြားရေးမှူး,12.8,5.0,328000,90000,40000,17,4,5,5,Married,Ph.D,Audit_Finance,3,3,High,Yes
+EMP073,26,Planning,ဒု-ဦးစီးမှူး,1.7,1.7,219000,90000,0,19,4,5,5,Single,Bachelor,Policy_Planning,3,4,Medium,No
+EMP074,38,Training,ဒု-ကျောင်းအုပ်ကြီး,9.8,2.8,352000,90000,80000,10,7,7,8,Married,Master,Training_Mgmt,4,6,Low,No
+EMP075,32,IT_M&E,ဦးစီးအရာရှိ,5.2,5.2,295000,90000,25000,22,3,4,4,Married,Master,IT_Data,3,2,High,Yes
+EMP076,45,Admin,ဒုတိယညွှန်ကြားရေးမှူး,16.0,3.0,353000,90000,110000,8,8,8,8,Married,Bachelor,Admin_Ops,4,6,Low,No
+EMP077,29,M&E,နည်းပြ,3.1,3.1,222000,90000,310000,11,6,6,7,Single,Master,Data_M&E,4,2,High,No
+EMP078,37,Accounts,စာရင်းစစ် (၁),8.6,4.6,255000,90000,20000,18,4,5,5,Married,Bachelor,Audit_Finance,3,3,High,Yes
+EMP079,24,Admin,ဒု-ဦးစီးမှူး,0.9,0.9,218000,90000,0,14,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP080,42,Planning,လ/ထ ညွှန်ကြားရေးမှူး,13.5,2.5,318000,90000,75000,10,7,7,8,Married,Master,Policy_Planning,4,6,Medium,No
+EMP081,31,M&E,ဦးစီးအရာရှိ,4.4,4.4,293000,90000,30000,20,3,4,4,Married,Ph.D,Data_M&E,3,2,High,Yes
+EMP082,36,IT_M&E,လ/ထ ညွှန်ကြားရေးမှူး,7.8,3.2,321000,90000,90000,12,7,7,7,Married,Master,IT_Data,4,6,High,No
+EMP083,27,Accounts,စာရင်းကိုင် (၁),2.3,2.3,251000,90000,0,17,4,5,5,Single,Bachelor,Accounting,3,4,Medium,No
+EMP084,44,Training,ကျောင်းအုပ်ကြီး,15.5,4.0,390000,90000,125000,7,8,8,8,Married,Ph.D,Training_Mgmt,4,6,Low,No
+EMP085,30,Admin,ဦးစီးမှူး/ ရုံးအုပ်,4.1,4.1,254000,90000,15000,19,4,5,5,Married,Diploma,Admin_Ops,3,3,Medium,Yes
+EMP086,35,M&E,ဦးစီးအရာရှိ,7.4,2.4,285000,90000,330000,11,6,7,7,Married,Master,Data_M&E,4,3,High,No
+EMP087,28,Audit,နည်းပြ,2.7,2.7,221000,90000,0,21,3,4,4,Single,Bachelor,Audit_Finance,3,3,High,Yes
+EMP088,40,Planning,ဦးစီးအရာရှိ,11.2,4.2,292000,90000,55000,14,6,6,7,Married,Master,Policy_Planning,4,5,Medium,No
+EMP089,25,IT_M&E,ဒု-ဦးစီးမှူး,1.1,1.1,218000,90000,0,16,5,6,6,Single,Diploma,IT_Data,4,5,Medium,No
+EMP090,38,Accounts,လ/ထ ညွှန်ကြားရေးမှူး,9.2,5.2,328000,90000,35000,18,4,5,5,Married,Master,Accounting,3,3,High,Yes
+EMP091,33,M&E,လ/ထ ညွှန်ကြားရေးမှူး,5.6,2.6,318000,90000,95000,11,7,7,8,Married,Master,Data_M&E,4,6,Medium,No
+EMP092,26,Admin,နည်းပြ,1.4,1.4,219000,90000,0,20,4,5,5,Single,Bachelor,Admin_Ops,3,4,Medium,No
+EMP093,46,HQ,ညွှန်ကြားရေးမှူး,17.5,3.5,388000,90000,145000,7,8,8,8,Married,Master,Leadership_Mgmt,4,6,Low,No
+EMP094,30,M&E,ဦးစီးအရာရှိ,3.9,3.9,291000,90000,360000,12,6,6,7,Single,Ph.D,Data_M&E,4,2,High,No
+EMP095,37,Audit,စာရင်းစစ် (၁),8.9,4.9,256000,90000,20000,19,3,4,4,Married,Bachelor,Audit_Finance,3,3,High,Yes
+EMP096,32,Planning,ဦးစီးအရာရှိ,5.4,2.0,283000,90000,70000,12,7,7,7,Married,Master,Policy_Planning,4,6,Medium,No
+EMP097,25,Accounts,ငွေကိုင် (၁),1.2,1.2,248000,90000,0,15,5,6,6,Single,Diploma,Accounting,4,5,Medium,No
+EMP098,41,Training,လ/ထ ညွှန်ကြားရေးမှူး,12.2,4.7,327000,90000,30000,17,4,5,5,Married,Master,Training_Mgmt,3,3,High,Yes
+EMP099,28,IT_M&E,ဒု-ဦးစီးမှူး,2.4,2.4,221000,90000,295000,12,6,6,7,Single,Master,IT_Data,4,2,High,No
+EMP100,39,Admin,ဦးစီးအရာရှိ,10.2,3.2,288000,90000,60000,13,7,7,8,Married,Bachelor,Admin_Ops,4,5,Medium,No
+EMP101,27,M&E,နည်းပြ,2.1,2.1,220000,90000,0,23,3,4,4,Single,Master,Data_M&E,3,2,High,Yes
+EMP102,43,Accounts,ဒုတိယညွှန်ကြားရေးမှူး,14.8,3.8,356000,90000,105000,8,7,8,8,Married,Master,Audit_Finance,4,6,Low,No
+EMP103,31,Planning,ဦးစီးအရာရှိ,4.7,4.7,294000,90000,25000,18,4,5,5,Married,Master,Policy_Planning,3,3,High,Yes
+EMP104,26,Admin,ဒု-ဦးစီးမှူး,1.5,1.5,219000,90000,0,16,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP105,36,M&E,ဦးစီးအရာရှိ,8.1,2.1,283000,90000,340000,11,6,7,7,Married,Ph.D,Data_M&E,4,3,High,No
+EMP106,38,Audit,လ/ထ ညွှန်ကြားရေးမှူး,9.4,5.4,328000,90000,35000,19,3,4,4,Married,Master,Audit_Finance,3,3,High,Yes
+EMP107,29,IT_M&E,နည်းပြ,3.3,3.3,222000,90000,15000,20,4,5,5,Single,Bachelor,IT_Data,3,3,High,Yes
+EMP108,45,Training,ကျောင်းအုပ်ကြီး,16.2,3.2,387000,90000,115000,7,8,8,8,Married,Master,Training_Mgmt,4,6,Low,No
+EMP109,32,Accounts,စာရင်းကိုင် (၁),5.1,2.1,250000,90000,75000,11,7,7,7,Married,Bachelor,Accounting,4,6,Medium,No
+EMP110,27,Admin,ဦးစီးမှူး/ ရုံးအုပ်,2.2,2.2,250000,90000,0,17,4,5,5,Single,Diploma,Admin_Ops,3,4,Medium,No
+EMP111,35,M&E,လ/ထ ညွှန်ကြားရေးမှူး,7.1,4.6,327000,90000,30000,18,4,5,5,Married,Ph.D,Data_M&E,3,2,High,Yes
+EMP112,42,Planning,ဒုတိယညွှန်ကြားရေးမှူး,13.4,2.4,351000,90000,95000,9,7,7,8,Married,Master,Policy_Planning,4,6,Medium,No
+EMP113,25,IT_M&E,နည်းပြ,1.1,1.1,218000,90000,0,22,4,5,5,Single,Bachelor,IT_Data,3,3,High,Yes
+EMP114,39,Accounts,ဦးစီးအရာရှိ,10.1,4.1,292000,90000,325000,12,6,6,7,Married,Master,Accounting,4,3,High,No
+EMP115,30,Audit,စာရင်းစစ် (၁),3.7,3.7,253000,90000,20000,18,3,4,4,Single,Bachelor,Audit_Finance,3,3,High,Yes
+EMP116,47,HQ,ညွှန်ကြားရေးမှူးချုပ်,19.5,5.0,550000,90000,175000,6,8,8,9,Married,Ph.D,Leadership_Mgmt,4,5,Low,No
+EMP117,28,Admin,ဒု-ဦးစီးမှူး,2.9,2.9,222000,90000,0,16,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP118,34,M&E,ဦးစီးအရာရှိ,6.3,4.3,292000,90000,35000,19,3,4,4,Married,Master,Data_M&E,3,2,High,Yes
+EMP119,40,Training,ဒု-ကျောင်းအုပ်ကြီး,11.4,2.4,351000,90000,80000,9,7,7,8,Married,Master,Training_Mgmt,4,6,Low,No
+EMP120,26,Accounts,ငွေကိုင် (၁),1.6,1.6,249000,90000,0,15,5,6,6,Single,Diploma,Accounting,4,5,Medium,No
+EMP121,37,Planning,လ/ထ ညွှန်ကြားရေးမှူး,8.7,4.7,327000,90000,40000,17,4,5,5,Married,Master,Policy_Planning,3,3,High,Yes
+EMP122,31,IT_M&E,ဒု-ဦးစီးမှူး,4.3,4.3,225000,90000,285000,12,6,6,7,Married,Master,IT_Data,4,2,High,No
+EMP123,44,Audit,ညွှန်ကြားရေးမှူး,15.2,3.2,387000,90000,110000,8,7,8,8,Married,Master,Audit_Finance,4,6,Low,No
+EMP124,27,Admin,နည်းပြ,2.0,2.0,220000,90000,0,21,3,4,4,Single,Bachelor,Admin_Ops,3,3,High,Yes
+EMP125,35,M&E,ဦးစီးအရာရှိ,7.3,2.3,283000,90000,70000,12,7,7,8,Married,Master,Data_M&E,4,6,Medium,No
+EMP126,38,Accounts,စာရင်းကိုင် (၁),9.3,5.3,256000,90000,30000,18,4,5,5,Married,Bachelor,Accounting,3,3,High,Yes
+EMP127,29,Planning,နည်းပြ,3.2,3.2,222000,90000,315000,11,6,7,7,Single,Ph.D,Policy_Planning,4,2,High,No
+EMP128,41,Training,ဦးစီးအရာရှိ,12.1,3.1,287000,90000,75000,10,7,7,7,Married,Bachelor,Training_Mgmt,4,5,Medium,No
+EMP129,25,IT_M&E,ဒု-ဦးစီးမှူး,1.0,1.0,218000,90000,0,16,5,6,6,Single,Diploma,IT_Data,4,5,Medium,No
+EMP130,36,Admin,ဦးစီးမှူး/ ရုံးအုပ်,7.9,4.9,256000,90000,20000,19,3,4,4,Married,Bachelor,Admin_Ops,3,3,Medium,Yes
+EMP131,33,M&E,လ/ထ ညွှန်ကြားရေးမှူး,5.7,2.7,319000,90000,90000,11,7,7,8,Married,Master,Data_M&E,4,6,Medium,No
+EMP132,28,Accounts,ငွေကိုင် (၁),2.5,2.5,251000,90000,0,20,4,5,5,Single,Bachelor,Accounting,3,4,Medium,No
+EMP133,46,Planning,ဒုတိယညွှန်ကြားရေးမှူး,17.8,3.8,356000,90000,120000,7,8,8,8,Married,Master,Policy_Planning,4,6,Low,No
+EMP134,30,IT_M&E,နည်းပြ,3.5,3.5,223000,90000,25000,21,3,4,4,Single,Master,IT_Data,3,2,High,Yes
+EMP135,39,Audit,ဦးစီးအရာရှိ,10.4,2.4,283000,90000,330000,11,6,7,7,Married,Master,Audit_Finance,4,3,High,No
+EMP136,26,Admin,ဒု-ဦးစီးမှူး,1.4,1.4,219000,90000,0,15,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP137,37,M&E,ဦးစီးအရာရှိ,8.5,4.5,293000,90000,35000,18,4,5,5,Married,Ph.D,Data_M&E,3,2,High,Yes
+EMP138,43,Accounts,လ/ထ ညွှန်ကြားရေးမှူး,14.6,3.6,322000,90000,85000,9,7,7,8,Married,Master,Audit_Finance,4,6,Medium,No
+EMP139,28,Training,နည်းပြ,2.4,2.4,221000,90000,0,19,4,5,5,Single,Bachelor,Training_Mgmt,3,4,Medium,No
+EMP140,35,Planning,ဦးစီးအရာရှိ,7.2,5.2,295000,90000,30000,19,3,4,4,Married,Master,Policy_Planning,3,3,High,Yes
+EMP141,32,M&E,လ/ထ ညွှန်ကြားရေးမှူး,5.3,2.3,317000,90000,350000,11,6,6,7,Married,Master,Data_M&E,4,3,High,No
+EMP142,25,Admin,ဒု-ဦးစီးမှူး,1.1,1.1,218000,90000,0,15,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP143,40,IT_M&E,ဦးစီးအရာရှိ,11.1,3.1,287000,90000,65000,12,7,7,8,Married,Bachelor,IT_Data,4,6,Medium,No
+EMP144,29,Accounts,စာရင်းကိုင် (၁),3.1,3.1,252000,90000,20000,18,4,5,5,Single,Bachelor,Accounting,3,3,High,Yes
+EMP145,45,Audit,ဒုတိယညွှန်ကြားရေးမှူး,16.4,3.4,354000,90000,115000,8,8,8,8,Married,Master,Audit_Finance,4,6,Low,No
+EMP146,27,M&E,နည်းပြ,2.2,2.2,220000,90000,0,22,3,4,4,Single,Master,Data_M&E,3,2,High,Yes
+EMP147,38,Planning,လ/ထ ညွှန်ကြားရေးမှူး,9.6,2.6,318000,90000,320000,11,6,7,7,Married,Ph.D,Policy_Planning,4,3,High,No
+EMP148,24,Admin,ဒု-ဦးစီးမှူး,0.7,0.7,216000,90000,0,14,5,6,6,Single,Diploma,Admin_Ops,4,5,Medium,No
+EMP149,36,Training,ဦးစီးအရာရှိ,8.3,4.8,294000,90000,35000,18,4,5,5,Married,Master,Training_Mgmt,3,3,High,Yes
+EMP150,42,Accounts,လ/ထ ညွှန်ကြားရေးမှူး,13.2,2.2,316000,90000,90000,10,7,7,8,Married,Master,Accounting,4,6,Medium,No

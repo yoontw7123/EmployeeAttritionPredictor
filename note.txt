@@ -1,0 +1,7 @@
+stitch က design အတွက်သုံးတယ် 
+python -m venv .venv
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+
+
+နောက်ဆုံး version က number မပါတဲ့ဟာပါ၊ number အကြီးဆုံးသည် version အမြင့်ဆုံး ဖြစ်သည်။

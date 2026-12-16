@@ -1,0 +1,6 @@
+﻿Emp_ID,Age,Department,Rank,Tenure_Years,Years_Since_Promotion,Monthly_Salary_MMK,Allowance_MMK,Other_Income_MMK,Overtime_Hours_Monthly,Job_Satisfaction_1to10,WorkLife_Balance_1to10,Manager_Support_1to10,Marital_Status,Education_Status,Skill_1to5,Promotion_Opportunity_1to10,External_Job_Availability,Total_Income_MMK
+EMP001,34,M&E,ဦးစီးအရာရှိ,7.5,3.0,279000,90000,120000,12,7,7,8,Married,Master,4,5,Medium,38100
+EMP002,25,Admin,ဒု-ဦးစီးမှူး,2.2,2.2,218000,90000,0,22,4,5,5,Single,Bachelor,3,3,High,308000
+EMP003,35,Accounts,စာရင်းကိုင် (၁),6.5,6.0,252000,90000,20000,21,4,4,4,Married,Diploma,3,3,Medium,344000
+EMP004,45,Planning,လ/ထ ညွှန်ကြားရေးမှူး,15.5,4.0,316000,90000,95000,8,8,8,8,Married,Master,4,6,Low,501000
+EMP005,29,M&E,နည်းပြ,3.5,3.5,218000,90000,360000,10,6,7,7,Single,Master,4,2,High,668000

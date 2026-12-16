@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicPulse — Attrition Risk Overview (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006C4E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#500088',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6B21A8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C4E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#97F5CC',
+        'light-on-secondary-container': '#00513A',
+        'light-tertiary': '#4E2D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDF',
+        'light-on-tertiary-container': '#673D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF7FE',
+        'light-on-background': '#1F1A22',
+        'light-surface': '#FFF7FE',
+        'light-surface-dim': '#E1D7E2',
+        'light-surface-bright': '#FFF7FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF0FC',
+        'light-surface-container': '#F5EBF6',
+        'light-surface-container-high': '#EFE5F1',
+        'light-surface-container-highest': '#E9DFEB',
+        'light-on-surface': '#1F1A22',
+        'light-surface-variant': '#EBDEF1',
+        'light-on-surface-variant': '#4C4452',
+        'light-outline': '#7E7383',
+        'light-outline-variant': '#CFC2D4',
+        'light-inverse-surface': '#342E37',
+        'light-inverse-on-surface': '#F8EDF9',
+        'light-inverse-primary': '#DFB7FF',
+        'dark-primary': '#DFB7FF',
+        'dark-on-primary': '#4A007F',
+        'dark-primary-container': '#6B21A8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#7BD8B1',
+        'dark-on-secondary': '#003827',
+        'dark-secondary-container': '#017756',
+        'dark-on-secondary-container': '#9DFBD1',
+        'dark-tertiary': '#FABA72',
+        'dark-on-tertiary': '#482900',
+        'dark-tertiary-container': '#6D4100',
+        'dark-on-tertiary-container': '#FFEEDF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161219',
+        'dark-on-background': '#E9DFEB',
+        'dark-surface': '#161219',
+        'dark-surface-dim': '#161219',
+        'dark-surface-bright': '#3D3740',
+        'dark-surface-container-lowest': '#110C14',
+        'dark-surface-container-low': '#1F1A22',
+        'dark-surface-container': '#231E26',
+        'dark-surface-container-high': '#2D2831',
+        'dark-surface-container-highest': '#38333C',
+        'dark-on-surface': '#E9DFEB',
+        'dark-surface-variant': '#4C4452',
+        'dark-on-surface-variant': '#CFC2D4',
+        'dark-outline': '#988D9E',
+        'dark-outline-variant': '#4C4452',
+        'dark-inverse-surface': '#E9DFEB',
+        'dark-inverse-on-surface': '#342E37',
+        'dark-inverse-primary': '#803ABD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Work Sans"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Work+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-lg text-light-on-surface block" data-design-text-token="title-lg">CivicPulse</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant block whitespace-nowrap" data-design-text-token="label-sm">Attrition Analytics</span>
+            </div>
+          </div>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 pl-6 border-l border-light-outline-variant shrink-0">
+            <a href="/" aria-current="page" class="px-3 py-2 rounded-md bg-light-surface-container text-light-primary font-body text-label-lg shrink-0" data-design-text-token="label-lg">Overview</a>
+            <a href="/simulator" class="px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Simulator</a>
+            <a href="#cohorts" class="px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Cohorts</a>
+            <a href="/model" class="px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Model</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="/api/results" download="prediction_results.csv" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg shrink-0 hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Export brief</span>
+          </a>
+
+          <a href="/simulator" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg shrink-0 hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span data-design-text-token="label-lg">Simulate step</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-8 py-8 flex flex-col gap-8">
+      <section aria-labelledby="hero-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 rounded-lg bg-light-surface-container-lowest p-6 shadow-sm flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm" data-design-text-token="mono-sm">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">terminal</span>
+                attrition_model.joblib
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                14 Ranks · 8 Departments
+              </span>
+            </div>
+            <h1 id="hero-heading" class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+              Civil service attrition &amp; MMK pay scale
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Predictive forecast across M&amp;E, Admin, Accounts, Planning, Audit, IT_M&amp;E, Training, and HQ. Years since promotion and MMK step compression drive High Risk (≥65%) departures.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-light-surface-container">
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">High risk (≥65%)</span>
+              <span id="ov-high-risk" class="font-headline text-headline-lg text-light-error tabular-nums" data-design-text-token="headline-lg">18.4%</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Immediate retention</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Avg monthly salary</span>
+              <span id="ov-avg-sal" class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">345K MMK</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+90,000 MMK allowance</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Medium risk (40–64%)</span>
+              <span id="ov-med-risk" class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">26.2%</span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">Monitor &amp; align</span>
+            </div>
+          </div>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-5 rounded-lg bg-light-surface-container-low p-6 flex flex-col justify-between gap-5">
+          <header class="flex items-start justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">2-year MMK step progression</h2>
+              <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Up to 5 increments per rank</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+              ≥65% High Risk
+            </span>
+          </header>
+
+          <div class="flex flex-col gap-4">
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Staff with longer Years_Since_Promotion and low Promotion_Opportunity (1–10) trigger High Risk alerts in predict_new_employees().
+            </p>
+
+            <div class="rounded-md bg-light-surface-container-lowest p-4 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">Model artifact</span>
+                <span id="ov-total-emp" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">150 records</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">attrition_model.joblib · prediction_results.csv</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-3 pt-1">
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SALARY_SCALE · 14 Ranks</span>
+            <a href="/model" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg shrink-0 hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Inspect model</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <section id="cohorts" aria-labelledby="ledger-heading" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 id="ledger-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Saved prediction ledger</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Recent predictions saved to prediction_results.csv</p>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">prediction_results.csv</span>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-lg bg-light-surface-container-lowest shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-6 py-3.5 font-body text-label-sm text-light-on-surface-variant">Emp_ID</th>
+                <th scope="col" class="px-6 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Rank</th>
+                <th scope="col" class="px-6 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Leave_Prob_Pct</th>
+                <th scope="col" class="px-6 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Salary_MMK</th>
+                <th scope="col" class="px-6 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Decision_Action</th>
+              </tr>
+            </thead>
+            <tbody id="ov-ledger-tbody" class="divide-y divide-light-surface-container">
+              <tr>
+                <td colspan="5" class="px-6 py-4 font-body text-body-md text-light-on-surface-variant">Loading saved predictions...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (async function () {
+      try {
+        const resp = await fetch('/api/overview');
+        if (!resp.ok) return;
+        const d = await resp.json();
+        document.getElementById('ov-high-risk').textContent = `${Number(d.high_risk_pct || 0).toFixed(1)}%`;
+        document.getElementById('ov-med-risk').textContent = `${Number(d.medium_risk_pct || 0).toFixed(1)}%`;
+        document.getElementById('ov-avg-sal').textContent = d.avg_salary_mmk || '0 MMK';
+        document.getElementById('ov-total-emp').textContent = `${d.total_employees || 0} HR rows`;
+
+        const tbody = document.getElementById('ov-ledger-tbody');
+        if (Array.isArray(d.ledger) && d.ledger.length) {
+          tbody.innerHTML = d.ledger.map((row) => {
+            const val = parseFloat(row.leave_prob_pct) || 0;
+            const cls = val >= 65 ? 'text-light-error' : (val >= 40 ? 'text-light-tertiary' : 'text-light-secondary');
+            return `
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-6 py-4 font-mono text-mono-md text-light-on-surface">${row.department_emp}</td>
+                <td class="px-6 py-4 font-mono text-mono-md text-light-on-surface-variant text-right">${row.rank}</td>
+                <td class="px-6 py-4 font-mono text-mono-md ${cls} text-right tabular-nums">${row.leave_prob_pct}</td>
+                <td class="px-6 py-4 font-mono text-mono-md text-light-on-surface text-right tabular-nums">${row.salary_mmk}</td>
+                <td class="px-6 py-4 font-body text-label-sm ${cls} text-right">${row.decision_action}</td>
+              </tr>
+            `;
+          }).join('');
+        } else {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" class="px-6 py-4 font-body text-body-md text-light-on-surface-variant">
+                No saved rows in prediction_results.csv yet. Go to <a href="/simulator" class="text-light-primary underline">Simulator</a> to predict new employees.
+              </td>
+            </tr>
+          `;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    })();
+  </script>
+</body></html>

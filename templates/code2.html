@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicPulse — Employee Attrition Predictor (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006C4E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#500088',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6B21A8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006C4E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#97F5CC',
+        'light-on-secondary-container': '#00513A',
+        'light-tertiary': '#4E2D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDF',
+        'light-on-tertiary-container': '#673D00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF7FE',
+        'light-on-background': '#1F1A22',
+        'light-surface': '#FFF7FE',
+        'light-surface-dim': '#E1D7E2',
+        'light-surface-bright': '#FFF7FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF0FC',
+        'light-surface-container': '#F5EBF6',
+        'light-surface-container-high': '#EFE5F1',
+        'light-surface-container-highest': '#E9DFEB',
+        'light-on-surface': '#1F1A22',
+        'light-surface-variant': '#EBDEF1',
+        'light-on-surface-variant': '#4C4452',
+        'light-outline': '#7E7383',
+        'light-outline-variant': '#CFC2D4',
+        'light-inverse-surface': '#342E37',
+        'light-inverse-on-surface': '#F8EDF9',
+        'light-inverse-primary': '#DFB7FF',
+        'dark-primary': '#DFB7FF',
+        'dark-on-primary': '#4A007F',
+        'dark-primary-container': '#6B21A8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#7BD8B1',
+        'dark-on-secondary': '#003827',
+        'dark-secondary-container': '#017756',
+        'dark-on-secondary-container': '#9DFBD1',
+        'dark-tertiary': '#FABA72',
+        'dark-on-tertiary': '#482900',
+        'dark-tertiary-container': '#6D4100',
+        'dark-on-tertiary-container': '#FFEEDF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161219',
+        'dark-on-background': '#E9DFEB',
+        'dark-surface': '#161219',
+        'dark-surface-dim': '#161219',
+        'dark-surface-bright': '#3D3740',
+        'dark-surface-container-lowest': '#110C14',
+        'dark-surface-container-low': '#1F1A22',
+        'dark-surface-container': '#231E26',
+        'dark-surface-container-high': '#2D2831',
+        'dark-surface-container-highest': '#38333C',
+        'dark-on-surface': '#E9DFEB',
+        'dark-surface-variant': '#4C4452',
+        'dark-on-surface-variant': '#CFC2D4',
+        'dark-outline': '#988D9E',
+        'dark-outline-variant': '#4C4452',
+        'dark-inverse-surface': '#E9DFEB',
+        'dark-inverse-on-surface': '#342E37',
+        'dark-inverse-primary': '#803ABD',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Work Sans"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Work+Sans:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-8 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance</span>
+            </div>
+            <div>
+              <span class="font-headline text-title-lg text-light-on-surface block" data-design-text-token="title-lg">CivicPulse</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant block whitespace-nowrap" data-design-text-token="label-sm">Attrition Analytics</span>
+            </div>
+          </div>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 pl-6 border-l border-light-outline-variant shrink-0">
+            <a href="/" class="px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Overview</a>
+            <a href="/simulator" aria-current="page" class="px-3 py-2 rounded-md bg-light-surface-container text-light-primary font-body text-label-lg shrink-0" data-design-text-token="label-lg">Simulator</a>
+            <a href="/#cohorts" class="px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Cohorts</a>
+            <a href="/model" class="px-3 py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-body text-label-lg shrink-0 transition-colors duration-state-change" data-design-text-token="label-lg">Model</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="/api/results" download="prediction_results.csv" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg shrink-0 hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Export CSV</span>
+          </a>
+
+          <button id="header-predict-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg shrink-0 hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+            <span data-design-text-token="label-lg">New employee</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-8 py-8 flex flex-col gap-8">
+      <section aria-labelledby="predictor-heading" class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container text-light-primary font-mono text-mono-sm" data-design-text-token="mono-sm">
+              predict_new_employees()
+            </span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm" data-design-text-token="mono-sm">
+              +90,000 MMK Allowance
+            </span>
+          </div>
+          <h1 id="predictor-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            New employee attrition prediction
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+            Enter 16 employee attributes to compute MMK salary scale, Leave_Prob_Pct, Stay_Prob_Pct, and Decision_Action tier.
+          </p>
+        </div>
+      </section>
+
+      <section aria-label="New employee input form">
+        <form id="predict-form" class="rounded-lg bg-light-surface-container-lowest p-6 shadow-sm flex flex-col gap-6">
+          <div class="flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface border-b border-light-surface-container pb-2">
+              1. Identity &amp; civil service rank
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="emp_id" class="font-body text-label-sm text-light-on-surface">Emp_ID</label>
+                <input id="emp_id" name="emp_id" type="text" value="EMP151" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="age" class="font-body text-label-sm text-light-on-surface">Age (18–65)</label>
+                <input id="age" name="age" type="number" min="18" max="65" value="34" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="department" class="font-body text-label-sm text-light-on-surface">Department</label>
+                <select id="department" name="department" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+                  <option value="M&amp;E">M&amp;E</option>
+                  <option value="Admin">Admin</option>
+                  <option value="Accounts">Accounts</option>
+                  <option value="Planning">Planning</option>
+                  <option value="Audit">Audit</option>
+                  <option value="IT_M&amp;E" selected>IT_M&amp;E</option>
+                  <option value="Training">Training</option>
+                  <option value="HQ">HQ</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="rank" class="font-body text-label-sm text-light-on-surface">Rank (14 Ranks)</label>
+                <select id="rank" name="rank" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+                  <option value="ညွှန်ကြားရေးမှူးချုပ်">ညွှန်ကြားရေးမှူးချုပ်</option>
+                  <option value="ဒုတိယညွှန်ကြားရေးမှူးချုပ်">ဒုတိယညွှန်ကြားရေးမှူးချုပ်</option>
+                  <option value="ညွှန်ကြားရေးမှူး">ညွှန်ကြားရေးမှူး</option>
+                  <option value="ကျောင်းအုပ်ကြီး">ကျောင်းအုပ်ကြီး</option>
+                  <option value="ဒုတိယညွှန်ကြားရေးမှူး">ဒုတိယညွှန်ကြားရေးမှူး</option>
+                  <option value="ဒု-ကျောင်းအုပ်ကြီး">ဒု-ကျောင်းအုပ်ကြီး</option>
+                  <option value="လ/ထ ညွှန်ကြားရေးမှူး">လ/ထ ညွှန်ကြားရေးမှူး</option>
+                  <option value="ဦးစီးအရာရှိ" selected>ဦးစီးအရာရှိ</option>
+                  <option value="ဦးစီးမှူး/ ရုံးအုပ်">ဦးစီးမှူး/ ရုံးအုပ်</option>
+                  <option value="စာရင်းကိုင် (၁)">စာရင်းကိုင် (၁)</option>
+                  <option value="စာရင်းစစ် (၁)">စာရင်းစစ် (၁)</option>
+                  <option value="ငွေကိုင် (၁)">ငွေကိုင် (၁)</option>
+                  <option value="နည်းပြ">နည်းပြ</option>
+                  <option value="ဒု-ဦးစီးမှူး">ဒု-ဦးစီးမှူး</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="marital" class="font-body text-label-sm text-light-on-surface">Marital_Status</label>
+                <select id="marital" name="marital" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+                  <option value="Single" selected>Single</option>
+                  <option value="Married">Married</option>
+                  <option value="Divorced">Divorced</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="edu" class="font-body text-label-sm text-light-on-surface">Education_Status</label>
+                <select id="edu" name="edu" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+                  <option value="Diploma">Diploma</option>
+                  <option value="Bachelor">Bachelor</option>
+                  <option value="Master" selected>Master</option>
+                  <option value="Ph.D">Ph.D</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface border-b border-light-surface-container pb-2">
+              2. Compensation &amp; career progression
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="tenure" class="font-body text-label-sm text-light-on-surface">Tenure_Years</label>
+                <input id="tenure" name="tenure" type="number" step="0.5" min="0" value="7.5" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="yrs_promo" class="font-body text-label-sm text-light-on-surface">Years_Since_Promotion</label>
+                <input id="yrs_promo" name="yrs_promo" type="number" step="0.5" min="0" value="4.5" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="other_income" class="font-body text-label-sm text-light-on-surface">Other_Income_MMK</label>
+                <input id="other_income" name="other_income" type="number" min="0" max="50000000" step="10000" value="120000" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="overtime" class="font-body text-label-sm text-light-on-surface">Overtime_Hours_Monthly</label>
+                <input id="overtime" name="overtime" type="number" min="0" max="200" value="28" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="skill" class="font-body text-label-sm text-light-on-surface">Skill_1to5</label>
+                <input id="skill" name="skill" type="number" min="1" max="5" value="4" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface border-b border-light-surface-container pb-2">
+              3. Satisfaction, support &amp; external market
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="job_sat" class="font-body text-label-sm text-light-on-surface">Job_Satisfaction (1–10)</label>
+                <input id="job_sat" name="job_sat" type="number" min="1" max="10" value="4" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="wlb" class="font-body text-label-sm text-light-on-surface">WorkLife_Balance (1–10)</label>
+                <input id="wlb" name="wlb" type="number" min="1" max="10" value="5" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="mgr_sup" class="font-body text-label-sm text-light-on-surface">Manager_Support (1–10)</label>
+                <input id="mgr_sup" name="mgr_sup" type="number" min="1" max="10" value="5" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="promo_opp" class="font-body text-label-sm text-light-on-surface">Promotion_Opportunity (1–10)</label>
+                <input id="promo_opp" name="promo_opp" type="number" min="1" max="10" value="3" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface px-3 py-2 tabular-nums focus:border-light-primary focus:ring-light-primary">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="ext_job" class="font-body text-label-sm text-light-on-surface">External_Job_Availability</label>
+                <select id="ext_job" name="ext_job" class="rounded-md border-light-outline-variant bg-light-surface-container-low font-body text-body-md text-light-on-surface px-3 py-2 focus:border-light-primary focus:ring-light-primary">
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High" selected>High</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-light-surface-container">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">
+                Computed Salary_MMK: <strong id="preview-salary" class="text-light-on-surface tabular-nums">283,000 MMK</strong>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant">
+                Allowance_MMK: <strong class="text-light-on-surface tabular-nums">90,000 MMK</strong>
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button type="reset" class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-label-lg shrink-0 hover:bg-light-surface-container-high transition-colors duration-state-change">
+                Reset fields
+              </button>
+
+              <button id="submit-predict-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg shrink-0 hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+                <span>Run prediction &amp; save</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section aria-labelledby="results-heading" class="flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 id="results-heading" class="font-headline text-headline-md text-light-on-surface">
+              Attrition prediction result table
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">
+              Saved to prediction_results.csv via attrition_model.joblib
+            </p>
+          </div>
+          <span id="results-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">0 records</span>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-lg bg-light-surface-container-lowest shadow-sm overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant">Emp_ID</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Age</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant">Rank</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant">Marital</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant">Edu</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Yrs_Promo</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Salary_MMK</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Leave_Prob_Pct</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface-variant text-right">Stay_Prob_Pct</th>
+                <th scope="col" class="px-4 py-3.5 font-body text-label-sm text-light-on-surface">Decision_Action</th>
+              </tr>
+            </thead>
+            <tbody id="results-tbody" class="divide-y divide-light-surface-container"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('predict-form');
+      const rankEl = document.getElementById('rank');
+      const yrsPromoEl = document.getElementById('yrs_promo');
+      const previewSalary = document.getElementById('preview-salary');
+      const tbody = document.getElementById('results-tbody');
+      const resultsCount = document.getElementById('results-count');
+      const empIdEl = document.getElementById('emp_id');
+
+      async function updateSalaryPreview() {
+        const params = new URLSearchParams({
+          rank: rankEl.value,
+          years_since_promotion: yrsPromoEl.value || '0'
+        });
+        const resp = await fetch('/api/salary?' + params.toString());
+        if (!resp.ok) return;
+        const d = await resp.json();
+        previewSalary.textContent = Number(d.monthly_salary_mmk).toLocaleString('en-US') + ' MMK';
+      }
+
+      function appendOrReplaceRow(row, highlight = false) {
+        const score = Number(row.Leave_Prob_Pct || 0);
+        const stay = Number(row.Stay_Prob_Pct || 0);
+        const salary = Number(row.Salary_MMK || 0);
+        const tierText = row.Decision_Action || '';
+        const tierColor = score >= 65 ? 'text-light-error' : (score >= 40 ? 'text-light-tertiary' : 'text-light-secondary');
+
+        const existing = tbody.querySelector(`tr[data-emp-id="${row.Emp_ID}"]`);
+        if (existing) existing.remove();
+
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-emp-id', row.Emp_ID);
+        tr.className = `hover:bg-light-surface-container-low transition-colors duration-state-change ${highlight ? 'bg-light-surface-container-low' : ''}`;
+        tr.innerHTML = `
+          <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface">${row.Emp_ID}</td>
+          <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">${row.Age}</td>
+          <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant">${row.Rank}</td>
+          <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">${row.Marital}</td>
+          <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">${row.Edu}</td>
+          <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">${Number(row.Yrs_Promo || 0).toFixed(1)}</td>
+          <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface text-right tabular-nums">${salary.toLocaleString('en-US')}</td>
+          <td class="px-4 py-3.5 font-mono text-mono-md ${tierColor} text-right tabular-nums">${score.toFixed(1)}%</td>
+          <td class="px-4 py-3.5 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums">${stay.toFixed(1)}%</td>
+          <td class="px-4 py-3.5 font-body text-label-sm ${tierColor}">${tierText}</td>
+        `;
+        tbody.prepend(tr);
+        resultsCount.textContent = `${tbody.querySelectorAll('tr').length} records`;
+      }
+
+      async function loadExistingResults() {
+        const resp = await fetch('/api/results');
+        if (!resp.ok) return;
+        const d = await resp.json();
+        if (Array.isArray(d.rows)) {
+          d.rows.forEach((r) => appendOrReplaceRow(r, false));
+          empIdEl.value = `EMP${151 + d.rows.length}`;
+        }
+      }
+
+      rankEl.addEventListener('change', updateSalaryPreview);
+      yrsPromoEl.addEventListener('input', updateSalaryPreview);
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const payload = {
+          Emp_ID: empIdEl.value.trim() || 'EMP151',
+          Age: parseInt(document.getElementById('age').value, 10) || 34,
+          Department: document.getElementById('department').value,
+          Rank: rankEl.value,
+          Marital_Status: document.getElementById('marital').value,
+          Education_Status: document.getElementById('edu').value,
+          Tenure_Years: parseFloat(document.getElementById('tenure').value) || 0,
+          Years_Since_Promotion: parseFloat(yrsPromoEl.value) || 0,
+          Other_Income_MMK: parseInt(document.getElementById('other_income').value, 10) || 0,
+          Overtime_Hours_Monthly: parseInt(document.getElementById('overtime').value, 10) || 0,
+          Skill_1to5: parseInt(document.getElementById('skill').value, 10) || 3,
+          Job_Satisfaction_1to10: parseInt(document.getElementById('job_sat').value, 10) || 5,
+          WorkLife_Balance_1to10: parseInt(document.getElementById('wlb').value, 10) || 5,
+          Manager_Support_1to10: parseInt(document.getElementById('mgr_sup').value, 10) || 5,
+          Promotion_Opportunity_1to10: parseInt(document.getElementById('promo_opp').value, 10) || 5,
+          External_Job_Availability: document.getElementById('ext_job').value
+        };
+
+        const resp = await fetch('/api/predict', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!data.ok || !data.predictions.length) return;
+
+        appendOrReplaceRow(data.predictions[0], true);
+        const nextNum = 151 + tbody.querySelectorAll('tr').length;
+        empIdEl.value = `EMP${nextNum}`;
+      });
+
+      updateSalaryPreview();
+      loadExistingResults();
+    })();
+  </script>
+</body></html>

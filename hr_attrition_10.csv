@@ -1,0 +1,11 @@
+Emp_ID	Age	Department	Rank	Tenure_Years	Years_Since_Promotion	Monthly_Salary_MMK	Allowance_MMK	Other_Income_MMK	Total_Income_MMK	Overtime_Hours_Monthly	Job_Satisfaction_1to10	WorkLife_Balance_1to10	Manager_Support_1to10	Marital_Status	Education_Status	Skill_1to5	Promotion_Opportunity_1to10	External_Job_Availability	Attrition
+EMP001	34	M&E	???????????	7.5	3	279000	90000	120000	489000	12	7	7	8	Married	Master	4	5	Medium	No
+EMP002	25	Admin	??-?????????	2.2	2.2	218000	90000	0	308000	22	4	5	5	Single	Bachelor	3	3	High	Yes
+EMP003	35	Accounts	??????????? (?)	6.5	6	252000	90000	20000	362000	21	4	4	4	Married	Diploma	3	3	Medium	Yes
+EMP004	45	Planning	?/? ????????????????	15.5	4	316000	90000	95000	501000	8	8	8	8	Married	Master	4	6	Low	No
+EMP005	29	M&E	??????	3.5	3.5	218000	90000	360000	668000	10	6	7	7	Single	Master	4	2	High	No
+EMP006	40	Audit	????????? (?)	11.5	6	252000	90000	0	342000	20	3	4	4	Married	Bachelor	3	3	High	Yes
+EMP007	47	Admin	?????????????????????	19	3	345000	90000	150000	585000	6	8	8	9	Married	Ph.D	5	7	Low	No
+EMP008	24	IT_M&E	??-?????????	1.5	1.5	216000	90000	10000	316000	23	3	4	4	Single	Bachelor	3	3	High	Yes
+EMP009	36	M&E	???????????	8	5.5	283000	90000	400000	773000	11	5	6	6	Married	Master	4	2	High	No
+EMP010	36	Accounts	???????? (?)	7.5	2	248000	90000	85000	423000	9	7	7	7	Married	Diploma	4	6	Medium	No
