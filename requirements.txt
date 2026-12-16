@@ -7,3 +7,5 @@ scikit-learn==1.9.1
 xgboost
 opencv-python
 opencv-python-headless
+insightface
+onnxruntime
