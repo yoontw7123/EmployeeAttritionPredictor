@@ -1037,7 +1037,6 @@ def _render_login_page() -> None:
                     "Snapshot for Face Login ပိတ်ထားပါသည်။ အသုံးပြုလိုပါက 'Turn ON Snapshot Camera' ကို နှိပ်ပါ။"
                 )
 
-
 def _render_header() -> None:
     m1 = st.session_state.model_1_name
     m2 = st.session_state.model_2_name
