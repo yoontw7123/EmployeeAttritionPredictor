@@ -9,3 +9,5 @@ opencv-python
 opencv-python-headless
 insightface
 onnxruntime
+streamlit-webrtc
+av
