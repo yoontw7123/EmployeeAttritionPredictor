@@ -1270,8 +1270,9 @@ def _render_entry_page() -> None:
 
                 missing = [c for c in feat_cols if c not in df.columns]
                 if missing:
-                    st.error(f"လက်ရှိ Model ၏ feature column များထဲမှ အောက်ပါ column များ CSV တွင် မပါဝင်ပါ:
-{missing}")
+                    st.error(
+                        f"လက်ရှိ Model ၏ feature column များထဲမှ အောက်ပါ column များ CSV တွင် မပါဝင်ပါ:\n{missing}"
+                    )
                 else:
                     added = 0
                     for _, row in df.iterrows():
